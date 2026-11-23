@@ -1,0 +1,178 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "DEV gateway",
+      "status": 200,
+      "response": {
+        "service": "gateway-service",
+        "environment": "dev",
+        "configSource": "nacos-dev",
+        "namespace": "community-repair-dev",
+        "group": "PERSONAL_GROUP",
+        "dataIds": [
+          "common.properties",
+          "gateway-service.properties"
+        ],
+        "notice": "gateway-service dev configuration"
+      }
+    },
+    {
+      "case": "DEV user",
+      "status": 200,
+      "response": {
+        "service": "user-service",
+        "environment": "dev",
+        "configSource": "nacos-dev",
+        "namespace": "community-repair-dev",
+        "group": "PERSONAL_GROUP",
+        "dataIds": [
+          "common.properties",
+          "user-service.properties"
+        ],
+        "notice": "user-service dev configuration",
+        "configuredPoolSize": 3,
+        "actualPoolSize": 3
+      }
+    },
+    {
+      "case": "DEV technician",
+      "status": 200,
+      "response": {
+        "service": "technician-service",
+        "environment": "dev",
+        "configSource": "nacos-dev",
+        "namespace": "community-repair-dev",
+        "group": "PERSONAL_GROUP",
+        "dataIds": [
+          "common.properties",
+          "technician-service.properties"
+        ],
+        "notice": "technician-service dev configuration",
+        "configuredPoolSize": 3,
+        "actualPoolSize": 3
+      }
+    },
+    {
+      "case": "DEV repair",
+      "status": 200,
+      "response": {
+        "service": "repair-service",
+        "environment": "dev",
+        "configSource": "nacos-dev",
+        "namespace": "community-repair-dev",
+        "group": "PERSONAL_GROUP",
+        "dataIds": [
+          "common.properties",
+          "repair-service.properties"
+        ],
+        "notice": "repair-service dev configuration",
+        "submissionsEnabled": true,
+        "configuredPoolSize": 3,
+        "actualPoolSize": 3
+      }
+    },
+    {
+      "case": "TEST technician",
+      "status": 200,
+      "response": {
+        "service": "technician-service",
+        "environment": "test",
+        "configSource": "nacos-test",
+        "namespace": "community-repair-test",
+        "group": "PERSONAL_GROUP",
+        "dataIds": [
+          "common.properties",
+          "technician-service.properties"
+        ],
+        "notice": "technician-service test configuration",
+        "configuredPoolSize": 2,
+        "actualPoolSize": 2
+      }
+    },
+    {
+      "case": "UNAUTHENTICATED CONFIG ACCESS",
+      "status": 401,
+      "response": {
+        "rejected": true
+      }
+    },
+    {
+      "case": "TEST ONLY UPDATE",
+      "status": 200,
+      "response": {
+        "service": "technician-service",
+        "environment": "test",
+        "configSource": "nacos-test",
+        "namespace": "community-repair-test",
+        "group": "PERSONAL_GROUP",
+        "dataIds": [
+          "common.properties",
+          "technician-service.properties"
+        ],
+        "notice": "isolated test update",
+        "configuredPoolSize": 2,
+        "actualPoolSize": 2
+      }
+    },
+    {
+      "case": "DYNAMIC SWITCH OFF",
+      "status": 200,
+      "response": {
+        "service": "repair-service",
+        "environment": "dev",
+        "configSource": "nacos-dev",
+        "namespace": "community-repair-dev",
+        "group": "PERSONAL_GROUP",
+        "dataIds": [
+          "common.properties",
+          "repair-service.properties"
+        ],
+        "notice": "repair-service dev configuration",
+        "submissionsEnabled": false,
+        "configuredPoolSize": 3,
+        "actualPoolSize": 3
+      }
+    },
+    {
+      "case": "SUBMISSION REJECTED BEFORE DEPENDENCY CALL",
+      "status": 503,
+      "response": {
+        "status": 503,
+        "message": "新报修提交暂时关闭，请稍后重试"
+      }
+    },
+    {
+      "case": "DYNAMIC SWITCH RESTORED",
+      "status": 200,
+      "response": {
+        "service": "repair-service",
+        "environment": "dev",
+        "configSource": "nacos-dev",
+        "namespace": "community-repair-dev",
+        "group": "PERSONAL_GROUP",
+        "dataIds": [
+          "common.properties",
+          "repair-service.properties"
+        ],
+        "notice": "repair-service dev configuration",
+        "submissionsEnabled": true,
+        "configuredPoolSize": 3,
+        "actualPoolSize": 3
+      }
+    },
+    {
+      "case": "RESUMED RESIDENT VALIDATION (nonexistent ID)",
+      "status": 404,
+      "response": {
+        "status": 404,
+        "message": "依赖资源不存在"
+      }
+    }
+  ],
+  "orderCountBefore": 21,
+  "orderCountAfter": 21,
+  "sameContainersAndStartedAt": true,
+  "restored": true,
+  "verifiedAt": "2026-11-23T15:19:07+0800"
+}

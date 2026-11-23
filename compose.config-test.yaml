@@ -1,0 +1,46 @@
+name: community-repair-config-test
+services:
+  technician-service:
+    image: community-repair/technician-service:week10
+    environment:
+      APP_ENV: test
+      SERVER_PORT: "8092"
+      NACOS_SERVER_ADDR: community-repair-services-nacos-1:8848
+      NACOS_USERNAME: ${NACOS_USERNAME:-nacos}
+      NACOS_PASSWORD: ${NACOS_PASSWORD:?Set NACOS_PASSWORD locally}
+      NACOS_CONFIG_NAMESPACE: community-repair-test
+      NACOS_CONFIG_GROUP: PERSONAL_GROUP
+      NACOS_NAMESPACE: community-repair-test
+      NACOS_GROUP: PERSONAL_GROUP
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY locally}
+      DB_URL: jdbc:mysql://config-test-db:3306/config_test_db?connectionTimeZone=Asia/Shanghai&characterEncoding=UTF-8
+      DB_USERNAME: config_test_app
+      DB_PASSWORD: ${CONFIG_TEST_DB_PASSWORD:?Set CONFIG_TEST_DB_PASSWORD locally}
+      JAVA_TOOL_OPTIONS: "-Xmx192m -XX:ActiveProcessorCount=2"
+    ports: ["127.0.0.1:${CONFIG_TEST_PORT:-8096}:8092"]
+    depends_on:
+      config-test-db:
+        condition: service_healthy
+    networks: [private, nacos-net]
+  config-test-db:
+    image: mysql:8.4.11
+    command: ["--performance-schema=OFF", "--innodb-buffer-pool-size=64M", "--max-connections=20"]
+    environment:
+      MYSQL_DATABASE: config_test_db
+      MYSQL_USER: config_test_app
+      MYSQL_PASSWORD: ${CONFIG_TEST_DB_PASSWORD:?Set CONFIG_TEST_DB_PASSWORD locally}
+      MYSQL_ROOT_PASSWORD: ${CONFIG_TEST_ROOT_PASSWORD:?Set CONFIG_TEST_ROOT_PASSWORD locally}
+    volumes: ["config-test-data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u"$$MYSQL_USER" -D"$$MYSQL_DATABASE" -e "SELECT 1" >/dev/null 2>&1']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [private]
+networks:
+  private:
+  nacos-net:
+    external: true
+    name: ${DEV_COMPOSE_NETWORK:-community-repair-services_default}
+volumes:
+  config-test-data:

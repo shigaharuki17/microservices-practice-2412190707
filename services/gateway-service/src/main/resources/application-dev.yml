@@ -1,0 +1,5 @@
+spring:
+  config:
+    import:
+      - "nacos:common.properties?refreshEnabled=true"
+      - "nacos:gateway-service.properties?refreshEnabled=true"

@@ -12,10 +12,12 @@ import java.util.List;
 public class RepairService {
     private final RepairOrderRepository orders;
     private final DependencyClient dependencies;
-    public RepairService(RepairOrderRepository orders,DependencyClient dependencies) {
-        this.orders=orders; this.dependencies=dependencies;
+    private final com.zjgsu.hly.config.RepairPolicy policy;
+    public RepairService(RepairOrderRepository orders,DependencyClient dependencies,com.zjgsu.hly.config.RepairPolicy policy) {
+        this.orders=orders; this.dependencies=dependencies; this.policy=policy;
     }
     @Transactional public RepairOrder create(Create r) {
+        policy.requireNewOrders(); // Dynamic switch is checked before remote calls and INSERT.
         // Validate via real HTTP before any local INSERT. No cross-service Repository access.
         var resident=dependencies.resident(r.residentId());
         var o=new RepairOrder(); o.residentId=resident.id(); o.residentName=resident.name();

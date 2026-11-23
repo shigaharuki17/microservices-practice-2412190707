@@ -1,10 +1,18 @@
 server:
   port: ${SERVER_PORT:8080}
 spring:
+  profiles:
+    active: ${APP_ENV:dev}
   application:
     name: gateway-service
   cloud:
     nacos:
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8849}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:}
+        namespace: ${NACOS_CONFIG_NAMESPACE:community-repair-${APP_ENV:dev}}
+        group: ${NACOS_CONFIG_GROUP:PERSONAL_GROUP}
       discovery:
         server-addr: ${NACOS_SERVER_ADDR:localhost:8849}
         username: ${NACOS_USERNAME:nacos}
@@ -15,6 +23,12 @@ spring:
       server:
         webflux:
           routes:
+            - id: repair-config
+              uri: lb://repair-service
+              predicates: [Path=/api/admin/config/repair]
+            - id: technician-config
+              uri: lb://technician-service
+              predicates: [Path=/api/admin/config/technician]
             - id: user-api
               uri: lb://user-service
               predicates:

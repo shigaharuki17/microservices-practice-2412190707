@@ -1,8 +1,16 @@
 spring:
+  profiles:
+    active: ${APP_ENV:dev}
   application:
     name: technician-service
   cloud:
     nacos:
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:localhost:8849}
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD:}
+        namespace: ${NACOS_CONFIG_NAMESPACE:community-repair-${APP_ENV:dev}}
+        group: ${NACOS_CONFIG_GROUP:PERSONAL_GROUP}
       discovery:
         server-addr: ${NACOS_SERVER_ADDR:localhost:8849}
         username: ${NACOS_USERNAME:nacos}
@@ -13,8 +21,6 @@ spring:
     url: ${DB_URL:jdbc:mysql://localhost:3306/technician_db?connectionTimeZone=Asia/Shanghai&characterEncoding=UTF-8}
     username: ${DB_USERNAME:technician_db_app}
     password: ${DB_PASSWORD:}
-    hikari:
-      maximum-pool-size: 3
   jpa:
     open-in-view: false
     hibernate:

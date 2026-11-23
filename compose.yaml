@@ -1,7 +1,7 @@
 name: community-repair-services
 services:
   gateway-service:
-    image: community-repair/gateway-service:week09
+    image: community-repair/gateway-service:week10
     build:
       context: ./services/gateway-service
     ports:
@@ -9,6 +9,9 @@ services:
     environment:
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
       INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY in .env}
+      APP_ENV: ${APP_ENV:-dev}
+      NACOS_CONFIG_NAMESPACE: ${NACOS_CONFIG_NAMESPACE:-community-repair-dev}
+      NACOS_CONFIG_GROUP: ${NACOS_CONFIG_GROUP:-PERSONAL_GROUP}
       NACOS_SERVER_ADDR: nacos:8848
       NACOS_USERNAME: ${NACOS_USERNAME:-nacos}
       NACOS_PASSWORD: ${NACOS_PASSWORD:?Set NACOS_PASSWORD in .env}
@@ -55,13 +58,16 @@ services:
       start_period: 45s
     restart: unless-stopped
   user-service: &user-service
-    image: community-repair/user-service:week09
+    image: community-repair/user-service:week10
     build:
       context: ./services/user-service
     ports:
       - "127.0.0.1:${USER_PORT:-8091}:8091"
     environment: &user-environment
       INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY in .env}
+      APP_ENV: ${APP_ENV:-dev}
+      NACOS_CONFIG_NAMESPACE: ${NACOS_CONFIG_NAMESPACE:-community-repair-dev}
+      NACOS_CONFIG_GROUP: ${NACOS_CONFIG_GROUP:-PERSONAL_GROUP}
       NACOS_SERVER_ADDR: nacos:8848
       NACOS_USERNAME: ${NACOS_USERNAME:-nacos}
       NACOS_PASSWORD: ${NACOS_PASSWORD:?Set NACOS_PASSWORD in .env}
@@ -111,13 +117,16 @@ services:
       start_period: 40s
     restart: unless-stopped
   technician-service:
-    image: community-repair/technician-service:week09
+    image: community-repair/technician-service:week10
     build:
       context: ./services/technician-service
     ports:
       - "127.0.0.1:${TECHNICIAN_PORT:-8092}:8092"
     environment:
       INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY in .env}
+      APP_ENV: ${APP_ENV:-dev}
+      NACOS_CONFIG_NAMESPACE: ${NACOS_CONFIG_NAMESPACE:-community-repair-dev}
+      NACOS_CONFIG_GROUP: ${NACOS_CONFIG_GROUP:-PERSONAL_GROUP}
       NACOS_SERVER_ADDR: nacos:8848
       NACOS_USERNAME: ${NACOS_USERNAME:-nacos}
       NACOS_PASSWORD: ${NACOS_PASSWORD:?Set NACOS_PASSWORD in .env}
@@ -156,13 +165,16 @@ services:
       start_period: 40s
     restart: unless-stopped
   repair-service:
-    image: community-repair/repair-service:week09
+    image: community-repair/repair-service:week10
     build:
       context: ./services/repair-service
     ports:
       - "127.0.0.1:${REPAIR_PORT:-8093}:8093"
     environment:
       INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY in .env}
+      APP_ENV: ${APP_ENV:-dev}
+      NACOS_CONFIG_NAMESPACE: ${NACOS_CONFIG_NAMESPACE:-community-repair-dev}
+      NACOS_CONFIG_GROUP: ${NACOS_CONFIG_GROUP:-PERSONAL_GROUP}
       NACOS_SERVER_ADDR: nacos:8848
       NACOS_USERNAME: ${NACOS_USERNAME:-nacos}
       NACOS_PASSWORD: ${NACOS_PASSWORD:?Set NACOS_PASSWORD in .env}

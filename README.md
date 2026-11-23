@@ -495,3 +495,12 @@ docker compose logs --tail=80 user-service user-service-2 repair-service
 各服务测试命令：进入 `services/repair-service`、`services/user-service` 或 `services/technician-service`，执行 `./mvnw test`（Windows 使用 `mvnw.cmd test`）。测试不依赖真实 Nacos/MySQL。
 
 旧版 `smoke-test.sh --with-failure` 也需要停止两个住户实例；仅停止其中一个实例时，服务仍可能通过另一个实例处理请求，这是多实例的预期行为。
+
+
+## 第十周：Nacos Config 多环境配置
+
+[配置说明、Data ID 清单及复现步骤](docs/configuration.md) · [本周实现、验证结果与截图](docs/homework/week-10/index.md)。在首次启动业务服务前，启动 Nacos 并执行 `python3 scripts/config_admin.py init`。dev/test/prod 使用独立命名空间；开发环境和隔离测试实例已验证，prod 为配置模板。
+
+从仓库根目录执行 `bash scripts/config-test.sh`，验证真实配置读取、环境隔离和报修提交开关刷新，原配置会自动恢复。执行 `python3 scripts/check-config-security.py` 检查公开配置安全；测试数据库使用本地随机密码，填写方式见 `.env.example`，不要提交 `.env`。
+
+各业务服务的 Maven 测试继续使用 H2 与模拟依赖，测试资源关闭 Nacos Config/Discovery，不需要真实 Nacos 或 MySQL：`cd services/<服务名> && mvn test`。网关测试命令同样为 `cd services/gateway-service && mvn test`。
