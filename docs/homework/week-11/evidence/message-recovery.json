@@ -1,0 +1,31 @@
+{
+  "marker": "MQ-DEMO-febf4174db",
+  "repairId": 26,
+  "request": {
+    "residentId": 1,
+    "location": "MQ-DEMO-febf4174db",
+    "description": "RabbitMQ async notification verification",
+    "category": "PLUMBING"
+  },
+  "createStatus": 201,
+  "notification": {
+    "eventId": "d431843d-dafb-4607-a471-3057d7f66efd",
+    "repairId": 26,
+    "residentId": 1,
+    "status": "PROCESSED"
+  },
+  "logs": [
+    "PUBLISHED eventId=d431843d-dafb-4607-a471-3057d7f66efd repairId=26 brokerAck=true",
+    "CONSUMED eventId=d431843d-dafb-4607-a471-3057d7f66efd repairId=26 status=PROCESSED"
+  ],
+  "queue": {
+    "name": "community.resident.repair-notifications",
+    "durable": true,
+    "consumers": 2,
+    "messages_ready": 0,
+    "messages_unacknowledged": 0
+  },
+  "pass": true,
+  "outageRecovery": true,
+  "retryLog": "PUBLISH_RETRY eventId=d431843d-dafb-4607-a471-3057d7f66efd repairId=26 attempt=1 failureType=AmqpIOException"
+}

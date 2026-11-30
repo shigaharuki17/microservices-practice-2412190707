@@ -1,0 +1,30 @@
+{
+  "marker": "MQ-DEMO-2b80582f1b",
+  "repairId": 23,
+  "request": {
+    "residentId": 1,
+    "location": "MQ-DEMO-2b80582f1b",
+    "description": "RabbitMQ async notification verification",
+    "category": "PLUMBING"
+  },
+  "createStatus": 201,
+  "notification": {
+    "eventId": "4e092790-3b52-42f6-9751-403c69685dd4",
+    "repairId": 23,
+    "residentId": 1,
+    "status": "PROCESSED"
+  },
+  "logs": [
+    "CONSUMED eventId=4e092790-3b52-42f6-9751-403c69685dd4 repairId=23 status=PROCESSED",
+    "PUBLISHED eventId=4e092790-3b52-42f6-9751-403c69685dd4 repairId=23 brokerAck=true"
+  ],
+  "queue": {
+    "name": "community.resident.repair-notifications",
+    "durable": true,
+    "consumers": 2,
+    "messages_ready": 0,
+    "messages_unacknowledged": 0
+  },
+  "pass": true,
+  "outageRecovery": false
+}

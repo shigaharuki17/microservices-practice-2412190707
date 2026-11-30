@@ -504,3 +504,19 @@ docker compose logs --tail=80 user-service user-service-2 repair-service
 从仓库根目录执行 `bash scripts/config-test.sh`，验证真实配置读取、环境隔离和报修提交开关刷新，原配置会自动恢复。执行 `python3 scripts/check-config-security.py` 检查公开配置安全；测试数据库使用本地随机密码，填写方式见 `.env.example`，不要提交 `.env`。
 
 各业务服务的 Maven 测试继续使用 H2 与模拟依赖，测试资源关闭 Nacos Config/Discovery，不需要真实 Nacos 或 MySQL：`cd services/<服务名> && mvn test`。网关测试命令同样为 `cd services/gateway-service && mvn test`。
+
+
+## 第 11 次作业：异步消息
+
+实现报修创建事件、事务 Outbox 与住户通知消费。详见 [事件设计与运行说明](docs/messaging.md) 和 [本周作业记录](docs/homework/week-11/index.md)。
+
+首次升级：在本地 `.env` 设置随机 `RABBIT_PASSWORD`、`RABBIT_USERNAME=community_app`，然后 `docker compose up -d --build`。RabbitMQ 管理地址是 Ubuntu 本地 `http://127.0.0.1:15682`，AMQP 不对宿主机发布端口。保留数据库和 RabbitMQ 数据卷。
+
+```bash
+bash scripts/message-test.sh
+cd services/repair-service && mvn test
+# 返回仓库根目录后
+cd services/user-service && mvn test
+```
+
+验证使用既有本地 admin 测试账号（密码见本地 `.env` 的 DEMO_ADMIN_PASSWORD），创建一条带 MQ-DEMO 标记的演示工单并保留通知。通知管理接口 `/api/residents/notifications` 仅管理员可用。脚本失败退出非零，密码和 Token 不输出。

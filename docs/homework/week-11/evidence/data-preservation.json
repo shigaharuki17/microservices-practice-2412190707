@@ -1,0 +1,26 @@
+[
+  {
+    "table": "user-db/login_accounts",
+    "originalRows": 2,
+    "currentRows": 2,
+    "originalRowsUnchanged": true
+  },
+  {
+    "table": "user-db/residents",
+    "originalRows": 11,
+    "currentRows": 11,
+    "originalRowsUnchanged": true
+  },
+  {
+    "table": "repair-db/repair_orders",
+    "originalRows": 21,
+    "currentRows": 25,
+    "originalRowsUnchanged": true
+  },
+  {
+    "table": "technician-db/technicians",
+    "originalRows": 15,
+    "currentRows": 15,
+    "originalRowsUnchanged": true
+  }
+]

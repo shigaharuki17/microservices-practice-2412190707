@@ -1,4 +1,8 @@
 spring:
+  rabbitmq:
+    listener:
+      simple:
+        auto-startup: false
   config:
     import: []
   cloud:
@@ -21,3 +25,6 @@ spring:
 app:
   internal-security:
     enabled: false
+
+messaging:
+  publish-enabled: false

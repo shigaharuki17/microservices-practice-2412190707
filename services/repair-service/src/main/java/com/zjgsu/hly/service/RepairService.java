@@ -13,8 +13,9 @@ public class RepairService {
     private final RepairOrderRepository orders;
     private final DependencyClient dependencies;
     private final com.zjgsu.hly.config.RepairPolicy policy;
-    public RepairService(RepairOrderRepository orders,DependencyClient dependencies,com.zjgsu.hly.config.RepairPolicy policy) {
-        this.orders=orders; this.dependencies=dependencies; this.policy=policy;
+    private final com.zjgsu.hly.messaging.RepairOutboxRepository outbox;
+    public RepairService(RepairOrderRepository orders,DependencyClient dependencies,com.zjgsu.hly.config.RepairPolicy policy,com.zjgsu.hly.messaging.RepairOutboxRepository outbox) {
+        this.orders=orders; this.dependencies=dependencies; this.policy=policy; this.outbox=outbox;
     }
     @Transactional public RepairOrder create(Create r) {
         policy.requireNewOrders(); // Dynamic switch is checked before remote calls and INSERT.
@@ -23,7 +24,10 @@ public class RepairService {
         var o=new RepairOrder(); o.residentId=resident.id(); o.residentName=resident.name();
         o.contactPhone=resident.phone(); o.location=r.location().trim();
         o.description=r.description().trim(); o.category=r.category(); o.status="SUBMITTED";
-        return orders.saveAndFlush(o);
+        orders.saveAndFlush(o);
+        var event=new com.zjgsu.hly.messaging.RepairCreated(java.util.UUID.randomUUID().toString(),"REPAIR_CREATED",o.id,o.residentId,java.time.Instant.now().toString());
+        outbox.save(new com.zjgsu.hly.messaging.RepairOutbox(event)); // same local transaction as order
+        return o;
     }
     public RepairOrder get(Long id) { return orders.findById(id).orElseThrow(()->new BusinessException(404,"工单不存在")); }
     public List<RepairOrder> list() { return orders.findAll(Sort.by("id")); }

@@ -1,0 +1,18 @@
+LOGIN admin HTTP 200 (credentials and JWT hidden)
+OUTAGE TEST: stopping only this project RabbitMQ
+Order committed while broker was offline; event remains pending
+PUBLISH_RETRY eventId=d431843d-dafb-4607-a471-3057d7f66efd repairId=26 attempt=1 failureType=AmqpIOException
+RabbitMQ restarted; waiting for pending event delivery
+POST /api/repair-orders HTTP 201 repairId=26 marker=MQ-DEMO-febf4174db
+GET /api/residents/notifications HTTP 200
+{
+  "eventId": "d431843d-dafb-4607-a471-3057d7f66efd",
+  "repairId": 26,
+  "residentId": 1,
+  "status": "PROCESSED"
+}
+PUBLISHED eventId=d431843d-dafb-4607-a471-3057d7f66efd repairId=26 brokerAck=true
+CONSUMED eventId=d431843d-dafb-4607-a471-3057d7f66efd repairId=26 status=PROCESSED
+RABBITMQ QUEUE {"name": "community.resident.repair-notifications", "durable": true, "consumers": 2, "messages_ready": 0, "messages_unacknowledged": 0}
+PASS: committed order -> outbox -> RabbitMQ -> persistent notification
+Demo order and notification retained; repeat runs create new labelled orders.

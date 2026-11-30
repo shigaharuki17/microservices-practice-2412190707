@@ -1,0 +1,6 @@
+{
+  "admin": 200,
+  "resident": 403,
+  "unauthenticated": 401,
+  "health": "all five application endpoints UP"
+}

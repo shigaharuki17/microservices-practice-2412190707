@@ -1,0 +1,14 @@
+LOGIN admin HTTP 200 (credentials and JWT hidden)
+POST /api/repair-orders HTTP 201 repairId=23 marker=MQ-DEMO-2b80582f1b
+GET /api/residents/notifications HTTP 200
+{
+  "eventId": "4e092790-3b52-42f6-9751-403c69685dd4",
+  "repairId": 23,
+  "residentId": 1,
+  "status": "PROCESSED"
+}
+CONSUMED eventId=4e092790-3b52-42f6-9751-403c69685dd4 repairId=23 status=PROCESSED
+PUBLISHED eventId=4e092790-3b52-42f6-9751-403c69685dd4 repairId=23 brokerAck=true
+RABBITMQ QUEUE {"name": "community.resident.repair-notifications", "durable": true, "consumers": 2, "messages_ready": 0, "messages_unacknowledged": 0}
+PASS: committed order -> outbox -> RabbitMQ -> persistent notification
+Demo order and notification retained; repeat runs create new labelled orders.

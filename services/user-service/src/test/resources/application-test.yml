@@ -1,4 +1,8 @@
 spring:
+  rabbitmq:
+    listener:
+      simple:
+        auto-startup: false
   config:
     import: []
   cloud:
@@ -23,3 +27,6 @@ app:
     enabled: false
 auth:
   jwt-secret: unit-test-only-signing-key-not-for-deployment-123456
+
+messaging:
+  publish-enabled: false
