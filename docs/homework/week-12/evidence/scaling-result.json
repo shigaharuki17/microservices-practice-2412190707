@@ -1,0 +1,511 @@
+{
+  "marker": "SCALE12-fc5afe26",
+  "gateway": "http://localhost:18081",
+  "originalContainerId": "1761104f55071fd0bf1836cd293d4d1b170e6378d6aa839d3b56e779ffa7f2ea",
+  "databaseContainerId": "40c38b3ce0cc90c6cc2c18fc7043d7c2376b8688ba150b6fd6d27faf332a3882",
+  "recordA": {
+    "id": 18,
+    "name": "SCALE12-fc5afe26-A",
+    "phone": "13849190287",
+    "skill": "PLUMBING",
+    "available": true
+  },
+  "singleRead": {
+    "status": 200,
+    "body": {
+      "id": 18,
+      "name": "SCALE12-fc5afe26-A",
+      "phone": "13849190287",
+      "skill": "PLUMBING",
+      "available": true
+    },
+    "instance": "technician-1",
+    "waitRetries": 0
+  },
+  "secondContainerId": "f9964d74fa7ee0b443f55dd3711902623dd7024d54032943e5c16ee01af2ff54",
+  "twoHealthy": {
+    "instances": [
+      {
+        "ip": "172.20.0.11",
+        "port": 8092,
+        "healthy": true
+      },
+      {
+        "ip": "172.20.0.12",
+        "port": 8092,
+        "healthy": true
+      }
+    ],
+    "waitAttempts": 0
+  },
+  "sharedDatabaseUrl": "jdbc:mysql://technician-db:3306/technician_db?connectionTimeZone=Asia/Shanghai&characterEncoding=UTF-8",
+  "twoInstanceReads": [
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-2",
+      "waitRetries": 0
+    }
+  ],
+  "originalStopped": true,
+  "afterStopRegistry": {
+    "instances": [
+      {
+        "ip": "172.20.0.12",
+        "port": 8092,
+        "healthy": true
+      }
+    ],
+    "waitAttempts": 0
+  },
+  "afterStopRouteProbes": [
+    {
+      "status": 0,
+      "instance": null
+    },
+    {
+      "status": 200,
+      "instance": "technician-2"
+    },
+    {
+      "status": 0,
+      "instance": null
+    },
+    {
+      "status": 200,
+      "instance": "technician-2"
+    },
+    {
+      "status": 0,
+      "instance": null
+    },
+    {
+      "status": 200,
+      "instance": "technician-2"
+    },
+    {
+      "status": 200,
+      "instance": "technician-2"
+    },
+    {
+      "status": 200,
+      "instance": "technician-2"
+    },
+    {
+      "status": 200,
+      "instance": "technician-2"
+    },
+    {
+      "status": 200,
+      "instance": "technician-2"
+    },
+    {
+      "status": 200,
+      "instance": "technician-2"
+    }
+  ],
+  "afterOriginalStopReadA": {
+    "status": 200,
+    "body": {
+      "id": 18,
+      "name": "SCALE12-fc5afe26-A",
+      "phone": "13849190287",
+      "skill": "PLUMBING",
+      "available": true
+    },
+    "instance": "technician-2",
+    "waitRetries": 0
+  },
+  "recordB": {
+    "id": 19,
+    "name": "SCALE12-fc5afe26-B",
+    "phone": "13882598652",
+    "skill": "PLUMBING",
+    "available": true
+  },
+  "afterOriginalStopReadB": {
+    "status": 200,
+    "body": {
+      "id": 19,
+      "name": "SCALE12-fc5afe26-B",
+      "phone": "13882598652",
+      "skill": "PLUMBING",
+      "available": true
+    },
+    "instance": "technician-2",
+    "waitRetries": 0
+  },
+  "afterScaleDownRegistry": {
+    "instances": [
+      {
+        "ip": "172.20.0.11",
+        "port": 8092,
+        "healthy": true
+      }
+    ],
+    "waitAttempts": 0
+  },
+  "afterScaleDownRouteProbes": [
+    {
+      "status": 0,
+      "instance": null
+    },
+    {
+      "status": 200,
+      "instance": "technician-1"
+    },
+    {
+      "status": 200,
+      "instance": "technician-1"
+    },
+    {
+      "status": 200,
+      "instance": "technician-1"
+    },
+    {
+      "status": 200,
+      "instance": "technician-1"
+    },
+    {
+      "status": 200,
+      "instance": "technician-1"
+    },
+    {
+      "status": 200,
+      "instance": "technician-1"
+    }
+  ],
+  "afterScaleDown": {
+    "recordA": {
+      "status": 200,
+      "body": {
+        "id": 18,
+        "name": "SCALE12-fc5afe26-A",
+        "phone": "13849190287",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    },
+    "recordB": {
+      "status": 200,
+      "body": {
+        "id": 19,
+        "name": "SCALE12-fc5afe26-B",
+        "phone": "13882598652",
+        "skill": "PLUMBING",
+        "available": true
+      },
+      "instance": "technician-1",
+      "waitRetries": 0
+    }
+  },
+  "pass": true
+}

@@ -137,13 +137,14 @@ services:
       retries: 30
       start_period: 40s
     restart: unless-stopped
-  technician-service:
-    image: community-repair/technician-service:week10
+  technician-service: &technician-service
+    image: community-repair/technician-service:week12
     build:
       context: ./services/technician-service
     ports:
       - "127.0.0.1:${TECHNICIAN_PORT:-8092}:8092"
-    environment:
+    environment: &technician-environment
+      INSTANCE_ID: technician-1
       INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY in .env}
       APP_ENV: ${APP_ENV:-dev}
       NACOS_CONFIG_NAMESPACE: ${NACOS_CONFIG_NAMESPACE:-community-repair-dev}
@@ -164,6 +165,15 @@ services:
       technician-db:
         condition: service_healthy
     restart: unless-stopped
+  technician-service-2:
+    <<: *technician-service
+    profiles: [scaling]
+    ports:
+      - "127.0.0.1:${TECHNICIAN_SECOND_PORT:-8097}:8092"
+    environment:
+      <<: *technician-environment
+      INSTANCE_ID: technician-2
+
   technician-db:
     image: mysql:8.4.11
     command: ["--performance-schema=OFF", "--innodb-buffer-pool-size=64M", "--max-connections=30"]

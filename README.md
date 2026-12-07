@@ -520,3 +520,17 @@ cd services/user-service && mvn test
 ```
 
 验证使用既有本地 admin 测试账号（密码见本地 `.env` 的 DEMO_ADMIN_PASSWORD），创建一条带 MQ-DEMO 标记的演示工单并保留通知。通知管理接口 `/api/residents/notifications` 仅管理员可用。脚本失败退出非零，密码和 Token 不输出。
+
+
+## 第 12 周：维修人员服务扩容
+
+延续个人项目，在相同数据库上运行两个 `technician-service` 应用实例，并通过已有网关验证共享数据、双实例处理请求、原实例停止后的读写及恢复缩容。详见 [本周作业说明及截图](docs/homework/week-12/index.md)。
+
+```bash
+docker compose build technician-service
+docker compose up -d --no-deps technician-service
+# 确保第二维修人员实例当前未运行；脚本自动扩容并恢复单实例
+bash scripts/scaling-test.sh
+```
+
+第二实例属于 `scaling` profile，使用本地 8097 端口（可由 `TECHNICIAN_SECOND_PORT` 覆盖）。两个实例共享现有 `technician_db`，不更改数据库卷。脚本使用现有本地 admin 演示账号，每次新增两条 SCALE12 标记的维修人员记录，保留用于核查，失败退出非零并尝试恢复单实例。已有两个住户实例保持不变。

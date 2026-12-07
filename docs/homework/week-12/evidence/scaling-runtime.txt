@@ -1,0 +1,29 @@
+Ubuntu | Personal project - technician application scaling
+GATEWAY http://localhost:18081 | Nacos PERSONAL_GROUP | DB technician-db/technician_db
+LOGIN admin HTTP 200 (password and JWT hidden)
+BASELINE original container=1761104f5507 recordA=18 instance=technician-1
+RECORD A {"id":18,"name":"SCALE12-fc5afe26-A","phone":"13849190287","skill":"PLUMBING","available":true}
+$ docker compose --profile scaling up -d --no-deps technician-service-2
+COMPOSE technician-service id=1761104f5507 running=true
+COMPOSE technician-service-2 id=f9964d74fa7e running=true
+NACOS technician-service healthy=2 172.20.0.11:8092,172.20.0.12:8092
+WAIT gateway discovery refresh; reached=technician-1
+GATEWAY GET same recordA=18 HTTP 200: technician-1=25 responses, technician-2=1 responses; samples=26
+$ docker stop 1761104f5507
+NACOS technician-service healthy=1 172.20.0.12:8092
+WAIT stale gateway route; status=0
+WAIT stale gateway route; status=0
+WAIT stale gateway route; status=0
+ROUTE READY: 6 consecutive gateway reads from technician-2; probes=11
+ORIGINAL STOPPED: recordA=18 HTTP 200 instance=technician-2 fieldsMatch=true retries=0
+NEW WRITE while original stopped: HTTP 201 recordB=19 instance=technician-2; readback HTTP 200
+RECORD B {"id":19,"name":"SCALE12-fc5afe26-B","phone":"13882598652","skill":"PLUMBING","available":true}
+$ docker start 1761104f5507
+NACOS technician-service healthy=2 172.20.0.11:8092,172.20.0.12:8092
+$ docker compose stop technician-service-2
+NACOS technician-service healthy=1 172.20.0.11:8092
+WAIT stale gateway route; status=0
+ROUTE READY: 6 consecutive gateway reads from technician-1; probes=7
+SCALE-DOWN: original 1761104f5507 running; second f9964d74fa7e stopped
+GATEWAY GET recordA=18 / recordB=19 HTTP 200 instance=technician-1; all fieldsMatch=true
+PASS: 1 -> 2 -> original stopped (read + write) -> restored 1; database container unchanged

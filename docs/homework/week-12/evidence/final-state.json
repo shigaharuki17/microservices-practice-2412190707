@@ -1,0 +1,13 @@
+{
+  "health": {
+    "18081": "UP",
+    "8091": "UP",
+    "8094": "UP",
+    "8092": "UP",
+    "8093": "UP"
+  },
+  "secondTechnicianRunning": false,
+  "recordA": 18,
+  "recordB": 19,
+  "businessFieldsMatch": true
+}

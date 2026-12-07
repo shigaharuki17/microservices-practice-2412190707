@@ -1,0 +1,11 @@
+{
+  "method": "POST",
+  "path": "/api/technicians",
+  "body": {
+    "name": "SCALE12-fc5afe26-B",
+    "phone": "13882598652",
+    "skill": "PLUMBING",
+    "available": true
+  },
+  "expectedInstance": "technician-2"
+}
