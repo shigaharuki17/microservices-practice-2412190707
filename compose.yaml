@@ -17,7 +17,7 @@ services:
       retries: 20
     restart: unless-stopped
   gateway-service:
-    image: community-repair/gateway-service:week10
+    image: community-repair/gateway-service:lifecycle-20261214
     build:
       context: ./services/gateway-service
     ports:
@@ -196,7 +196,7 @@ services:
       start_period: 40s
     restart: unless-stopped
   repair-service:
-    image: community-repair/repair-service:week11
+    image: community-repair/repair-service:lifecycle-20261214
     build:
       context: ./services/repair-service
     ports:

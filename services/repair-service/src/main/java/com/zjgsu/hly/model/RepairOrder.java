@@ -15,6 +15,10 @@ public class RepairOrder {
     @Column(length=300) public String reviewNote;
     @Column(nullable=false, updatable=false) public LocalDateTime createdAt;
     @Column(nullable=false) public LocalDateTime updatedAt;
+    @Column(length=1000) public String completionNote;
+    @Column(length=300) public String acceptanceNote;
+    public LocalDateTime completedAt;
+    public LocalDateTime closedAt;
     @Version public Long version;
     @PrePersist void created() { createdAt=updatedAt=LocalDateTime.now(); }
     @PreUpdate void updated() { updatedAt=LocalDateTime.now(); }

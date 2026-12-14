@@ -25,7 +25,7 @@ public class SecurityConfig {
                 .pathMatchers("/api/admin/**").hasRole("ADMIN")
                 .pathMatchers(HttpMethod.DELETE,"/api/**").hasRole("ADMIN")
                 .pathMatchers(HttpMethod.POST,"/api/repair-orders/*/review","/api/repair-orders/*/assign",
-                    "/api/repair-orders/*/accept","/api/portal/**","/api/residents/**","/api/technicians/**").hasRole("ADMIN")
+                    "/api/repair-orders/*/accept","/api/repair-orders/*/complete","/api/repair-orders/*/acceptance","/api/portal/**","/api/residents/**","/api/technicians/**").hasRole("ADMIN")
                 .pathMatchers("/api/**").authenticated().anyExchange().denyAll())
             .oauth2ResourceServer(o->o.jwt(j->j.jwtAuthenticationConverter(new ReactiveJwtAuthenticationConverterAdapter(converter))))
             .build();

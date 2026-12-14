@@ -14,3 +14,14 @@
 #login-dialog .dialog-footer .button{width:100%;min-height:44px;font-size:14px}
 #login-dialog #login-error{margin:18px 0 0}
 @media(max-width:480px){#login-dialog{padding:26px 24px}#login-dialog .login-heading h2{font-size:20px}}
+
+/* Full repair lifecycle */
+.stats{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+.progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.badge.COMPLETED{background:#fff3da;color:#936009}.badge.CLOSED{background:#e2f1e8;color:#276844}
+.activity-section{margin:20px 0 10px;border-top:1px solid var(--line);padding-top:16px}
+.activity-section h3{font-size:14px}.activity{border-left:2px solid #c8dbce;padding:4px 14px;margin:14px 0}
+.activity strong{font-size:12px}.activity small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.activity p{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin:7px 0}
+.detail-grid dd{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){.progress{grid-template-columns:repeat(2,minmax(0,1fr))}}

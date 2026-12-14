@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "services": [
+    {
+      "service": "repair-service",
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "service": "gateway-service",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "javascriptSyntax": "passed",
+  "uiLogicTests": "passed; actual app.js, DOM double; not a full browser visual test"
+}

@@ -1,0 +1,143 @@
+{
+  "orderId": 27,
+  "marker": "LIFE-45409653",
+  "steps": [
+    {
+      "endpoint": "review",
+      "status": 200,
+      "orderStatus": "APPROVED"
+    },
+    {
+      "endpoint": "assign",
+      "status": 200,
+      "orderStatus": "ASSIGNED"
+    },
+    {
+      "endpoint": "accept",
+      "status": 200,
+      "orderStatus": "ACCEPTED"
+    },
+    {
+      "endpoint": "complete",
+      "status": 200,
+      "orderStatus": "COMPLETED"
+    },
+    {
+      "endpoint": "acceptance",
+      "status": 200,
+      "orderStatus": "ACCEPTED"
+    },
+    {
+      "endpoint": "complete",
+      "status": 200,
+      "orderStatus": "COMPLETED"
+    },
+    {
+      "endpoint": "acceptance",
+      "status": 200,
+      "orderStatus": "CLOSED"
+    }
+  ],
+  "passed": true,
+  "history": [
+    {
+      "action": "CREATE",
+      "actor": "admin",
+      "fromStatus": null,
+      "id": 1,
+      "note": "报修已提交",
+      "occurredAt": "2026-12-14T05:54:08.570039",
+      "repairOrderId": 27,
+      "toStatus": "SUBMITTED"
+    },
+    {
+      "action": "APPROVE",
+      "actor": "admin",
+      "fromStatus": "SUBMITTED",
+      "id": 2,
+      "note": "Verified",
+      "occurredAt": "2026-12-14T05:54:08.723248",
+      "repairOrderId": 27,
+      "toStatus": "APPROVED"
+    },
+    {
+      "action": "ASSIGN",
+      "actor": "admin",
+      "fromStatus": "APPROVED",
+      "id": 3,
+      "note": "分配维修人员 #20",
+      "occurredAt": "2026-12-14T05:54:08.813794",
+      "repairOrderId": 27,
+      "toStatus": "ASSIGNED"
+    },
+    {
+      "action": "ACCEPT",
+      "actor": "admin",
+      "fromStatus": "ASSIGNED",
+      "id": 4,
+      "note": "维修人员 #20 确认接单",
+      "occurredAt": "2026-12-14T05:54:08.869039",
+      "repairOrderId": 27,
+      "toStatus": "ACCEPTED"
+    },
+    {
+      "action": "COMPLETE",
+      "actor": "admin",
+      "fromStatus": "ACCEPTED",
+      "id": 5,
+      "note": "Replaced joint",
+      "occurredAt": "2026-12-14T05:54:08.909182",
+      "repairOrderId": 27,
+      "toStatus": "COMPLETED"
+    },
+    {
+      "action": "REWORK",
+      "actor": "admin",
+      "fromStatus": "COMPLETED",
+      "id": 6,
+      "note": "Leak remains; rework required",
+      "occurredAt": "2026-12-14T05:54:08.954718",
+      "repairOrderId": 27,
+      "toStatus": "ACCEPTED"
+    },
+    {
+      "action": "COMPLETE",
+      "actor": "admin",
+      "fromStatus": "ACCEPTED",
+      "id": 7,
+      "note": "Resealed and pressure-tested",
+      "occurredAt": "2026-12-14T05:54:08.997212",
+      "repairOrderId": 27,
+      "toStatus": "COMPLETED"
+    },
+    {
+      "action": "CLOSE",
+      "actor": "admin",
+      "fromStatus": "COMPLETED",
+      "id": 8,
+      "note": "No leak; accepted",
+      "occurredAt": "2026-12-14T05:54:09.03997",
+      "repairOrderId": 27,
+      "toStatus": "CLOSED"
+    }
+  ],
+  "finalOrder": {
+    "acceptanceNote": "No leak; accepted",
+    "category": "PLUMBING",
+    "closedAt": "2026-12-14T05:54:09.035464",
+    "completedAt": "2026-12-14T05:54:08.992577",
+    "completionNote": "Resealed and pressure-tested",
+    "contactPhone": "19081693910",
+    "createdAt": "2026-12-14T05:54:08.477136",
+    "description": "LIFE-45409653 water leak",
+    "id": 27,
+    "location": "Lifecycle demo",
+    "residentId": 12,
+    "residentName": "LIFE-45409653",
+    "reviewNote": "Verified",
+    "status": "CLOSED",
+    "technicianId": 20,
+    "updatedAt": "2026-12-14T05:54:09.036143",
+    "version": 7
+  }
+}

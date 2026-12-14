@@ -1,0 +1,17 @@
+Ubuntu | Community repair - completion, rework and acceptance
+Gateway http://127.0.0.1:18081 | credentials and JWT hidden
+READY: gateway and three business routes available
+CREATE HTTP 201 orderId=27 marker=LIFE-45409653
+DENY anonymous complete HTTP 401
+DENY resident complete HTTP 403
+DENY invalid state HTTP 409
+REVIEW HTTP 200 -> APPROVED
+ASSIGN HTTP 200 -> ASSIGNED
+ACCEPT HTTP 200 -> ACCEPTED
+COMPLETE HTTP 200 -> COMPLETED
+ACCEPTANCE HTTP 200 -> ACCEPTED
+COMPLETE HTTP 200 -> COMPLETED
+ACCEPTANCE HTTP 200 -> CLOSED
+HISTORY HTTP 200 | 8 records | actor=admin | chronological actions verified
+DENY complete after closure HTTP 409
+PASS: full lifecycle, rework, audit history, role denial and state protection

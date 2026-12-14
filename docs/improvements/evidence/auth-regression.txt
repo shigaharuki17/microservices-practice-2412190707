@@ -1,0 +1,24 @@
+$ bash scripts/auth-test.sh
+
+PASS | HTTP 200 | public health
+PASS | HTTP 401 | missing JWT
+PASS | HTTP 401 | wrong password
+PASS | HTTP 200 | resident login
+PASS | HTTP 200 | authenticated identity
+PASS | HTTP 200 | route user-service
+PASS | HTTP 200 | route technician-service
+PASS | HTTP 200 | route repair-service
+PASS | HTTP 403 | resident denied administrator API
+PASS | HTTP 200 | forged identity overwritten
+PASS | HTTP 403 | forged administrator role denied
+PASS | HTTP 200 | admin login
+PASS | HTTP 200 | administrator allowed
+PASS | HTTP 401 | tampered JWT
+PASS | HTTP 401 | expired JWT
+PASS | HTTP 403 | direct backend with forged identity
+PASS | HTTP 200 | gateway and internal Feign call
+
+17/17 CHECKS PASSED | exit code 0
+Credentials and token values omitted. Business records were not modified.
+
+VERIFICATION RESULT: PASS
