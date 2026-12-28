@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /home/weifuwu/community-repair-week07
-BASE=http://127.0.0.1:18081
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+BASE="http://127.0.0.1:${GATEWAY_PORT:-18081}"
 DEMO_TMP=$(mktemp -d /tmp/repair-demo.XXXXXX)
 chmod 700 "$DEMO_TMP"
 cleanup() { find "$DEMO_TMP" -maxdepth 1 -type f -delete; rmdir "$DEMO_TMP"; }
